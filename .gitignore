@@ -19,6 +19,8 @@
 # misc
 .DS_Store
 *.pem
+# duplicate resume copy in repo root (canonical file is public/SuvarnaSanapathiResume.pdf)
+13289749-*.pdf
 
 # debug
 npm-debug.log*

@@ -20,14 +20,14 @@ export const site = {
   /** Browser tab / SEO title suffix */
   title: "Suvarna Sanapathi — Software Engineer",
   /** One-line role for hero + metadata */
-  role: "Software Development Engineer | Full Stack & Backend Engineer",
+  role: "Software Engineer | Backend & Full-Stack | Solana / Web3 Builder",
   location: "Bangalore, India",
   /** Short hero intro — recruiter-friendly */
   heroIntro:
-    "Full Stack Engineer with experience building scalable backend systems, automation pipelines, and high-performance applications using Java, Spring Boot, React, Kafka, Redis, Kubernetes, and Elasticsearch.",
+    "Software engineer shipping production backend systems for 50K+ users (Java, Spring Boot, Kafka, Kubernetes) and solo Web3 builds on Solana (Rust, Anchor, Umbra SDK).",
   /** Longer about paragraph */
   about:
-    "Software Development Engineer with expertise in backend and full-stack development using Java, Spring Boot, React.js, and modern cloud infrastructure. Skilled in designing scalable microservices, streamlining data pipelines, and building high-performance systems on Kubernetes, Kafka, and Elasticsearch. Proven record improving system efficiency by 40%+, delivering API latency reductions, and enabling automation across learning platforms.",
+    "Software engineer with production backend depth and a solo Web3 builder track record. By day: Java/Spring Boot/Kafka/Kubernetes services running for 50K+ learners at Vedantu — 40% API latency improvement, 60% faster document delivery, 80% reduction in manual ops. After hours: solo Solana builds with Rust, Anchor, and the Umbra SDK, plus hackathon submissions across Solana privacy, Civic Auth identity, and AI co-pilots for crypto investors. I cross from latency-dashboard production engineering into shipping verifiable on-chain products end-to-end.",
   /** Contact — UPDATE phone/email if they change */
   phone: "+91 8125687719",
   phoneTel: "+918125687719",
@@ -60,11 +60,20 @@ export const navLinks = [
 ] as const;
 
 export const skills = {
-  Languages: ["Java", "C++", "TypeScript", "JavaScript", "SQL"],
-  Frameworks: ["Spring Boot", "Spring MVC", "React.js"],
+  Languages: ["Java", "Rust", "TypeScript", "JavaScript", "C++", "SQL"],
+  Frameworks: ["Spring Boot", "Spring MVC", "Anchor", "React.js", "Next.js"],
   Databases: ["MongoDB", "PostgreSQL", "SQL"],
   Tools: ["Docker", "Kubernetes", "Kafka", "Redis", "Git"],
   Cloud: ["AWS", "GCP"],
+  Web3: [
+    "Solana",
+    "Umbra SDK",
+    "Civic Auth",
+    "Solana web3.js",
+    "Smart Contracts / Programs",
+    "PDA · CPI",
+    "Telegram Bot API",
+  ],
   Other: [
     "Elasticsearch",
     "System Design",
@@ -99,6 +108,54 @@ export type Project = {
 };
 
 export const projects: readonly Project[] = [
+  {
+    id: "penumbra",
+    title: "Penumbra — Private Vesting on Solana",
+    description:
+      "Solo Anchor program + Next.js dApp that makes Solana token unlocks unobservable. Built on the Umbra SDK for the Umbra Hackathon track.",
+    impact: [
+      "Anchor program deployed live to Solana devnet",
+      "8 Umbra SDK factory integrations end-to-end",
+      "Foundation, investor & CPA dashboards + interactive simulator",
+    ],
+    tech: ["Rust", "Anchor", "Solana", "Umbra SDK", "Next.js", "TypeScript"],
+  },
+  {
+    id: "solana-trading-bot",
+    title: "Solana Trading Bot",
+    description:
+      "End-to-end automated trading bot covering ingestion, signal generation, execution alerts, and historical validation.",
+    impact: [
+      "Multi-source aggregation: live news feeds + on-chain whale activity",
+      "Hybrid rule-based + ML/AI signal engine with real-time Telegram alerts",
+      "Backtester replays strategies against 2 years of historical data",
+    ],
+    tech: ["Solana", "Telegram Bot API", "ML / AI", "TypeScript", "Backtesting"],
+  },
+  {
+    id: "civic-momentum",
+    title: "Civic Momentum",
+    description:
+      "Identity-based Web3 app on Civic Auth — embedded wallets, soulbound NFT identity, XP, badges, and unlockable features.",
+    impact: [
+      "Seamless login via Civic Auth + embedded wallet",
+      "Soulbound NFT identity layer",
+      "Identity-gated XP and badge progression",
+    ],
+    tech: ["Civic Auth", "Solana", "Embedded Wallets", "SBT", "Next.js"],
+  },
+  {
+    id: "openclaw",
+    title: "OpenClaw — AI Co-Pilot for Crypto Investors",
+    description:
+      "Spark Hackathon submission. Wallet tracking, AI-generated portfolio summaries, and strategy suggestions for crypto traders.",
+    impact: [
+      "Live wallet activity tracking",
+      "AI-generated portfolio summaries",
+      "Strategy suggestion engine for active traders",
+    ],
+    tech: ["AI / LLM", "Web3", "Wallet APIs", "Next.js"],
+  },
   {
     id: "pdf-image",
     title: "PDF-to-Image Conversion Service",

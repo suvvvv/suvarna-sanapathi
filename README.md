@@ -1,6 +1,6 @@
 # Suvarna Sanapathi — Portfolio
 
-Personal portfolio site. Live at **https://suvarna-sanapathi.vercel.app**.
+Personal portfolio site. Live at **https://suvarna-sanapathi-portifolio.vercel.app**.
 
 Built with [Next.js](https://nextjs.org) ([create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app)).
 

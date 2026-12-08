@@ -7,7 +7,6 @@ import { WhatIBuild } from "@/components/sections/WhatIBuild";
 import { Skills } from "@/components/sections/Skills";
 import { Experience } from "@/components/sections/Experience";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
-import { Metrics } from "@/components/sections/Metrics";
 import { Contact } from "@/components/sections/Contact";
 
 /**
@@ -23,11 +22,10 @@ export default function Home() {
       <main id="main-content" className="relative">
         <Hero />
         <About />
+        <FeaturedProjects />
+        <Experience />
         <WhatIBuild />
         <Skills />
-        <Experience />
-        <FeaturedProjects />
-        <Metrics />
         <Contact />
       </main>
       <Footer />

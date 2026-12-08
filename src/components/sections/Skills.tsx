@@ -16,7 +16,7 @@ export function Skills() {
         <SectionHeader
           eyebrow="Stack"
           title="Skills & tools"
-          description="Grouped for quick scanning—languages, frameworks, data, infra, and cloud."
+          description="What I use most."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {categories.map(([label, items], i) => (

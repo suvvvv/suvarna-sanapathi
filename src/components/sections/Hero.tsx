@@ -9,16 +9,9 @@ import {
   MessageCircle,
   Sparkles,
 } from "lucide-react";
-import { resumeFileName, sectionIds, site } from "@/lib/site-content";
+import { heroSignals, resumeFileName, sectionIds, site } from "@/lib/site-content";
 
 const resumeHref = `/${resumeFileName}`;
-
-const heroSignals = [
-  { label: "Learners impacted", value: "50k+" },
-  { label: "API improvement", value: "40%+" },
-  { label: "Doc delivery", value: "60%" },
-  { label: "Current", value: "Vedantu" },
-] as const;
 
 export function Hero() {
   const [resumeLoading, setResumeLoading] = useState(false);
@@ -62,7 +55,7 @@ export function Hero() {
         >
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-700/70 bg-zinc-950/55 px-3 py-1.5 font-mono text-[11px] text-zinc-400 shadow-inner-soft backdrop-blur-md sm:text-xs">
             <Sparkles className="h-3.5 w-3.5 text-violet-400/90" aria-hidden />
-            <span className="text-zinc-300">Open to backend & full-stack roles</span>
+            <span className="text-zinc-300">Open to AI evals and agent roles</span>
             <span className="hidden h-3 w-px bg-zinc-700 sm:inline" aria-hidden />
             <span className="hidden text-zinc-500 sm:inline">{site.location}</span>
           </p>
@@ -80,10 +73,6 @@ export function Hero() {
 
           <p className="mt-6 max-w-2xl text-pretty text-[15px] leading-relaxed text-zinc-400 sm:text-base sm:leading-7">
             {site.heroIntro}
-          </p>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-500">
-            Built for teams that care about reliability, latency, and measurable product impact—systems
-            you can interview me on, not buzzwords.
           </p>
 
           <dl className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
@@ -108,7 +97,7 @@ export function Hero() {
               className="hover-lift inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-violet-500 to-violet-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-sm ring-1 ring-inset ring-white/15 transition hover:from-violet-400 hover:to-violet-600"
             >
               <FolderKanban className="h-4 w-4 shrink-0 opacity-90" aria-hidden />
-              View Projects
+              See my work
             </a>
             <a
               href={resumeHref}
@@ -148,20 +137,19 @@ export function Hero() {
             <ul className="mt-5 space-y-4 text-sm leading-relaxed text-zinc-400">
               <li className="flex gap-3">
                 <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-violet-400" aria-hidden />
-                Own backend contracts end-to-end: APIs, data models, caching, and rollout safety.
+                Prove a problem before reporting it, with a small example anyone can run.
               </li>
               <li className="flex gap-3">
                 <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-violet-400" aria-hidden />
-                Prefer boring, observable systems—metrics, tracing, and clear failure modes.
+                Say what a result doesn&apos;t show, as well as what it does.
               </li>
               <li className="flex gap-3">
                 <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-violet-400" aria-hidden />
-                Partner with product on tradeoffs; ship iteratively without sacrificing correctness.
+                Prefer simple systems that are easy to watch and easy to fix.
               </li>
             </ul>
             <div className="mt-6 rounded-xl border border-dashed border-zinc-700/80 bg-zinc-900/40 px-4 py-3 font-mono text-[11px] leading-relaxed text-zinc-500">
-              <span className="text-zinc-400">Stack signal:</span> Java · Spring · Kafka · K8s ·
-              MongoDB · Redis · Elasticsearch
+              <span className="text-zinc-400">Mostly:</span> Python · Java · Docker · Kubernetes · Kafka
             </div>
           </div>
         </motion.aside>

@@ -31,17 +31,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.heroIntro,
-  keywords: [
-    "Software Engineer",
-    "Backend Engineer",
-    "Full Stack",
-    "Java",
-    "Spring Boot",
-    "Kubernetes",
-    "Kafka",
-    "Bangalore",
-    "India",
-  ],
+  keywords: ["Suvarna Sanapathi", "taskvet", "AI evals", "AI agents", "Software Engineer", "Python", "Java", "Bengaluru"],
   authors: [{ name: site.name }],
   openGraph: {
     title: site.title,
@@ -67,7 +57,7 @@ const jsonLd = {
   sameAs: [site.linkedInUrl, site.githubUrl],
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Bangalore",
+    addressLocality: "Bengaluru",
     addressCountry: "IN",
   },
 };

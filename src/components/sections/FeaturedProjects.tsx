@@ -1,13 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Layers } from "lucide-react";
+import { ExternalLink, Layers } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import type { Project } from "@/lib/site-content";
 import { projects, sectionIds } from "@/lib/site-content";
-import { ProjectModal } from "./ProjectModal";
 
 /** Full class strings so Tailwind includes all gradient stops in the build. */
 const accentBars = [
@@ -19,25 +16,13 @@ const accentBars = [
 const sectionPad = "px-4 py-24 sm:px-6 md:py-28 lg:px-8 lg:py-32";
 
 export function FeaturedProjects() {
-  const [active, setActive] = useState<Project | null>(null);
-  const [openingId, setOpeningId] = useState<string | null>(null);
-
-  const open = (p: Project) => {
-    setOpeningId(p.id);
-    window.setTimeout(() => {
-      setActive(p);
-      setOpeningId(null);
-    }, 120);
-  };
-
   return (
-    <>
       <Section id={sectionIds.projects} className={sectionPad}>
         <div className="mx-auto max-w-6xl">
           <SectionHeader
-            eyebrow="Case studies"
-            title="Featured projects"
-            description="Deep dives into systems shipped in production—open a card for scope, impact, and tech stack."
+            eyebrow="Work"
+            title="Selected work"
+            description="The public ones link to the code or the report, so you can check them yourself."
           />
           <div className="grid gap-6 md:grid-cols-3 md:gap-5">
             {projects.map((p, i) => (
@@ -56,7 +41,7 @@ export function FeaturedProjects() {
                       <Layers className="h-5 w-5" aria-hidden />
                     </div>
                     <span className="rounded-full border border-zinc-800/90 bg-zinc-900/50 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                      Prod
+                      {p.kind}
                     </span>
                   </div>
                   <h3 className="mt-5 text-lg font-semibold tracking-tight text-zinc-50 transition group-hover:text-white">
@@ -66,7 +51,7 @@ export function FeaturedProjects() {
                     {p.description}
                   </p>
                   <ul className="mt-5 space-y-2 border-t border-zinc-800/80 pt-5 text-xs text-zinc-500">
-                    {p.impact.slice(0, 2).map((x) => (
+                    {p.impact.map((x) => (
                       <li key={x} className="flex gap-2 leading-relaxed">
                         <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-emerald-400/80" aria-hidden />
                         {x}
@@ -74,7 +59,7 @@ export function FeaturedProjects() {
                     ))}
                   </ul>
                   <div className="mt-5 flex flex-wrap gap-1.5">
-                    {p.tech.slice(0, 4).map((t) => (
+                    {p.tech.map((t) => (
                       <span
                         key={t}
                         className="rounded-md border border-zinc-800/90 bg-zinc-950/70 px-2 py-0.5 font-mono text-[10px] text-zinc-400 transition group-hover:border-zinc-700/80"
@@ -82,39 +67,30 @@ export function FeaturedProjects() {
                         {t}
                       </span>
                     ))}
-                    {p.tech.length > 4 ? (
-                      <span className="rounded-md border border-dashed border-zinc-800 px-2 py-0.5 font-mono text-[10px] text-zinc-600">
-                        +{p.tech.length - 4}
-                      </span>
-                    ) : null}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => open(p)}
-                    disabled={openingId === p.id}
-                    className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-zinc-700/90 bg-zinc-950/60 px-4 py-2.5 text-sm font-semibold text-zinc-100 shadow-inner-soft transition hover:-translate-y-0.5 hover:border-violet-500/40 hover:bg-zinc-900/80 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0"
-                  >
-                    {openingId === p.id ? (
-                      "Opening…"
-                    ) : (
-                      <>
-                        View details
-                        <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden />
-                      </>
-                    )}
-                  </button>
+                  {p.links.length > 0 ? (
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {p.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${p.title}: ${link.label}`}
+                          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-zinc-700/90 bg-zinc-950/60 px-3 py-2.5 text-sm font-semibold text-zinc-100 shadow-inner-soft transition hover:-translate-y-0.5 hover:border-violet-500/40 hover:bg-zinc-900/80"
+                        >
+                          {link.label}
+                          <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden />
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
                 <div className="pointer-events-none absolute -right-24 top-1/3 h-40 w-40 rounded-full bg-violet-600/10 blur-3xl transition opacity-0 group-hover:opacity-100" aria-hidden />
               </motion.article>
             ))}
           </div>
-          <p className="mt-10 flex items-center gap-2 text-sm text-zinc-500">
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-600" aria-hidden />
-            Tip for hiring teams: ask about failure modes, rollout strategy, and how success was measured.
-          </p>
         </div>
       </Section>
-      <ProjectModal project={active} onClose={() => setActive(null)} />
-    </>
   );
 }

@@ -8,11 +8,11 @@
  */
 
 /** File under `/public/` served at `/${resumeFileName}` — update if you replace the PDF. */
-export const resumeFileName = "SuvarnaSanapathiResume.pdf";
+export const resumeFileName = "Suvarna_Sanapathi_Resume.pdf";
 
 /** Canonical site URL — set `NEXT_PUBLIC_SITE_URL` on Vercel for sitemap, OG, and metadata. */
 export function getSiteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? "https://suvarna-sanapathi.vercel.app";
+  return process.env.NEXT_PUBLIC_SITE_URL ?? "https://suvarna-sanapathi-portifolio.vercel.app";
 }
 
 export const site = {
@@ -20,14 +20,14 @@ export const site = {
   /** Browser tab / SEO title suffix */
   title: "Suvarna Sanapathi — Software Engineer",
   /** One-line role for hero + metadata */
-  role: "Software Engineer | Backend & Full-Stack | Solana / Web3 Builder",
-  location: "Bangalore, India",
-  /** Short hero intro — recruiter-friendly */
+  role: "Software engineer working on AI agents and evals",
+  location: "Bengaluru, India",
+  /** Short hero intro */
   heroIntro:
-    "Software engineer shipping production backend systems for 50K+ users (Java, Spring Boot, Kafka, Kubernetes) and solo Web3 builds on Solana (Rust, Anchor, Umbra SDK).",
+    "I build AI agent systems, and the checks that show whether they work. I made taskvet, an open-source tool that finds coding-agent tasks where a wrong solution still gets full marks.",
   /** Longer about paragraph */
   about:
-    "Software engineer with production backend depth and a solo Web3 builder track record. By day: Java/Spring Boot/Kafka/Kubernetes services running for 50K+ learners at Vedantu — 40% API latency improvement, 60% faster document delivery, 80% reduction in manual ops. After hours: solo Solana builds with Rust, Anchor, and the Umbra SDK, plus hackathon submissions across Solana privacy, Civic Auth identity, and AI co-pilots for crypto investors. I cross from latency-dashboard production engineering into shipping verifiable on-chain products end-to-end.",
+    "AI agents are scored by tests, so a weak test means a wrong score. I look for those weak tests: with taskvet, and by reviewing public benchmarks and reporting what I find, with evidence. At Vedantu, where I've worked since 2022, I build AI agent systems and production backend services. I also contribute fixes to open-source projects such as Hibernate, Supabase and NATS.",
   /** Contact — UPDATE phone/email if they change */
   phone: "+91 8125687719",
   phoneTel: "+918125687719",
@@ -45,56 +45,63 @@ export const sectionIds = {
   skills: "skills",
   experience: "experience",
   projects: "projects",
-  impact: "impact",
   contact: "contact",
 } as const;
 
 export const navLinks = [
   { href: `#${sectionIds.about}`, label: "About" },
+  { href: `#${sectionIds.projects}`, label: "Work" },
+  { href: `#${sectionIds.experience}`, label: "Experience" },
   { href: `#${sectionIds.whatIBuild}`, label: "What I Build" },
   { href: `#${sectionIds.skills}`, label: "Skills" },
-  { href: `#${sectionIds.experience}`, label: "Experience" },
-  { href: `#${sectionIds.projects}`, label: "Projects" },
-  { href: `#${sectionIds.impact}`, label: "Impact" },
   { href: `#${sectionIds.contact}`, label: "Contact" },
 ] as const;
 
+export const heroSignals = [
+  { label: "Bugs planted", value: "1,165" },
+  { label: "Tasks studied", value: "34" },
+  { label: "Merged PRs", value: "43" },
+  { label: "Current", value: "Vedantu" },
+] as const;
+
 export const skills = {
-  Languages: ["Java", "Rust", "TypeScript", "JavaScript", "C++", "SQL"],
-  Frameworks: ["Spring Boot", "Spring MVC", "Anchor", "React.js", "Next.js"],
-  Databases: ["MongoDB", "PostgreSQL", "SQL"],
-  Tools: ["Docker", "Kubernetes", "Kafka", "Redis", "Git"],
-  Cloud: ["AWS", "GCP"],
-  Web3: [
-    "Solana",
-    "Umbra SDK",
-    "Civic Auth",
-    "Solana web3.js",
-    "Smart Contracts / Programs",
-    "PDA · CPI",
-    "Telegram Bot API",
-  ],
-  Other: [
-    "Elasticsearch",
-    "System Design",
-    "OOP",
-    "TDD",
-    "Algorithms",
-    "Data Structures",
-  ],
+  "Evals and testing": ["Agent evals", "Hidden test suites", "Mutation testing", "Fuzz testing", "MCP servers"],
+  Languages: ["Python", "Java", "Go", "Rust", "TypeScript", "SQL"],
+  Frameworks: ["FastAPI", "Spring Boot", "React", "Next.js"],
+  Data: ["PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "BigQuery"],
+  Infrastructure: ["Docker", "Kubernetes", "Kafka", "Linux", "CI/CD", "AWS", "GCP"],
 } as const;
 
 export const experience = [
   {
     company: "Vedantu",
-    role: "Software Engineer (Full-Stack / Backend)",
-    duration: "Nov 2022 – Present",
+    role: "Software Engineer 2",
+    duration: "May 2025 – Present",
     location: "Bengaluru, India",
     bullets: [
-      "Designed and scaled backend services in Java (Spring Boot, MVC) handling multi-threaded data flows for 50k+ learners.",
-      "Deployed a PDF-to-Image microservice on Kubernetes with Docker, GCS, and CDN; improved document delivery speed by 60%.",
-      "Automated student session scheduling via Kafka + Google Calendar API; cut manual errors by 30% and saved 10+ hours/week.",
-      "Accelerated APIs by 40% through MongoDB query optimization, advanced indexing, and Redis-based caching strategies.",
+      "Proposed and built an AI agent system for incident triage that cut on-call triage from 45 to 7 minutes. Every change passes an eval suite, and production actions need an engineer's approval.",
+      "Proposed and built a Python/FastAPI developer-automation platform that saves about 40 engineer-hours a week across 40+ microservices.",
+      "Built a React Native/TypeScript app for teachers, as its only developer.",
+    ],
+  },
+  {
+    company: "Vedantu",
+    role: "Software Engineer 1",
+    duration: "Apr 2024 – Apr 2025",
+    location: "Bengaluru, India",
+    bullets: [
+      "Moved 9 services to GCP, including configuration, CI/CD and monitoring.",
+      "Cut API latency by 40% by reworking MongoDB queries and indexes.",
+    ],
+  },
+  {
+    company: "Vedantu",
+    role: "Associate Software Engineer (joined as an intern, Nov 2022)",
+    duration: "Aug 2023 – Mar 2024",
+    location: "Bengaluru, India",
+    bullets: [
+      "Built a Google Calendar integration with Java, Spring Boot and Kafka that cut manual scheduling by 80%.",
+      "Cut Elasticsearch search latency by 35%, and built a Kubernetes PDF-to-image service that made delivery 60% faster.",
     ],
   },
 ] as const;
@@ -102,122 +109,123 @@ export const experience = [
 export type Project = {
   id: string;
   title: string;
+  /** Small label in the card's corner */
+  kind: string;
   description: string;
   impact: readonly string[];
   tech: readonly string[];
+  links: readonly { label: string; href: string }[];
 };
 
 export const projects: readonly Project[] = [
   {
-    id: "penumbra",
-    title: "Penumbra — Private Vesting on Solana",
+    id: "taskvet",
+    title: "taskvet",
+    kind: "Open source",
     description:
-      "Solo Anchor program + Next.js dApp that makes Solana token unlocks unobservable. Built on the Umbra SDK for the Umbra Hackathon track.",
+      "Finds coding-agent tasks where a wrong solution still gets full marks. It plants small bugs in the correct solution, or leaves out a part of it, and checks whether the tests notice.",
     impact: [
-      "Anchor program deployed live to Solana devnet",
-      "8 Umbra SDK factory integrations end-to-end",
-      "Foundation, investor & CPA dashboards + interactive simulator",
+      "In 34 Aider polyglot tasks, the tests missed 78 of 1,165 planted bugs",
+      "In at least 7 of those tasks, a wrong solution passes every test",
+      "Runs Harbor and Terminal-Bench tasks in Docker, and uses no AI model",
     ],
-    tech: ["Rust", "Anchor", "Solana", "Umbra SDK", "Next.js", "TypeScript"],
+    tech: ["Python", "Docker", "Mutation testing"],
+    links: [
+      { label: "GitHub", href: "https://github.com/suvvvv/taskvet" },
+      { label: "Study", href: "https://github.com/suvvvv/taskvet/blob/main/studies/polyglot-python.md" },
+    ],
   },
   {
-    id: "solana-trading-bot",
-    title: "Solana Trading Bot",
+    id: "frontier-swe",
+    title: "FrontierSWE v2 grader gap",
+    kind: "Benchmark review",
     description:
-      "End-to-end automated trading bot covering ingestion, signal generation, execution alerts, and historical validation.",
+      "The grader of its circuit-simulator task gave 99/99 to a simulator that ignores 25 model parameters, the same score as the real one.",
     impact: [
-      "Multi-source aggregation: live news feeds + on-chain whale activity",
-      "Hybrid rule-based + ML/AI signal engine with real-time Telegram alerts",
-      "Backtester replays strategies against 2 years of historical data",
+      "Traced it to how the grader compares sweep results",
+      "Proposed a fix: the wrong simulator drops to 90, and correct ones keep their scores",
+      "Both are open and waiting for review",
     ],
-    tech: ["Solana", "Telegram Bot API", "ML / AI", "TypeScript", "Backtesting"],
+    tech: ["Python", "ngspice", "Docker"],
+    links: [
+      { label: "Issue #24", href: "https://github.com/Proximal-Labs/frontier-swe-v2/issues/24" },
+      { label: "Fix #25", href: "https://github.com/Proximal-Labs/frontier-swe-v2/pull/25" },
+    ],
   },
   {
-    id: "civic-momentum",
-    title: "Civic Momentum",
+    id: "terminal-bench",
+    title: "Terminal-Bench reviews",
+    kind: "Benchmark review",
     description:
-      "Identity-based Web3 app on Civic Auth — embedded wallets, soulbound NFT identity, XP, badges, and unlockable features.",
+      "Two reviews of Terminal-Bench tasks, each checked against real leaderboard attempts.",
     impact: [
-      "Seamless login via Civic Auth + embedded wallet",
-      "Soulbound NFT identity layer",
-      "Identity-gated XP and badge progression",
+      "18 of 79 full-mark attempts at one task behave differently from the program they had to copy",
+      "Reported a bug in another task's reference solution, which can lose events that arrive late",
     ],
-    tech: ["Civic Auth", "Solana", "Embedded Wallets", "SBT", "Next.js"],
+    tech: ["Python", "Docker"],
+    links: [
+      { label: "Report", href: "https://github.com/harbor-framework/terminal-bench/pull/1612#issuecomment-7484656026" },
+      { label: "Issue #2954", href: "https://github.com/harbor-framework/terminal-bench/issues/2954" },
+    ],
   },
   {
-    id: "openclaw",
-    title: "OpenClaw — AI Co-Pilot for Crypto Investors",
+    id: "triage",
+    title: "Incident-triage agents",
+    kind: "At Vedantu",
     description:
-      "Spark Hackathon submission. Wallet tracking, AI-generated portfolio summaries, and strategy suggestions for crypto traders.",
+      "An AI agent system that helps on-call engineers triage production incidents.",
     impact: [
-      "Live wallet activity tracking",
-      "AI-generated portfolio summaries",
-      "Strategy suggestion engine for active traders",
+      "Cut on-call triage from 45 to 7 minutes",
+      "Every change has to pass an eval suite",
+      "Production actions need an engineer's approval",
     ],
-    tech: ["AI / LLM", "Web3", "Wallet APIs", "Next.js"],
+    tech: ["AI agents", "Evals"],
+    links: [],
   },
   {
-    id: "pdf-image",
-    title: "PDF-to-Image Conversion Service",
-    description:
-      "Architected a Kubernetes-based microservice delivering optimized images for educational content.",
+    id: "open-source",
+    title: "Open-source fixes",
+    kind: "Open source",
+    description: "43 merged pull requests in projects maintained by other people.",
     impact: [
-      "Reduced load times by 45%",
-      "Improved document delivery speed by 60%",
-      "Reduced support tickets by 15%",
+      "OneUptime (23), Hibernate ORM (7), react-admin (3)",
+      "A fix for a LinkedIn sign-in crash in Supabase Auth",
+      "Also merged in NATS server and the Java SDK for the A2A agent protocol",
     ],
-    tech: ["Java", "Docker", "Kubernetes", "GCS", "CDN"],
+    tech: ["Java", "TypeScript", "Go", "Clojure"],
+    links: [
+      { label: "All merged PRs", href: "https://github.com/search?q=author%3Asuvvvv+is%3Apr+is%3Amerged&type=pullrequests" },
+    ],
   },
   {
-    id: "scheduling",
-    title: "Attendance & Scheduling Automation",
+    id: "recourse",
+    title: "Recourse",
+    kind: "Hackathon",
     description:
-      "Built Kafka + Google Calendar-based automation for student session scheduling.",
-    impact: [
-      "Reduced manual scheduling by 80%",
-      "Saved 10+ hours/week",
-      "Scaled for hundreds of concurrent classes",
-    ],
-    tech: ["Java", "Kafka", "Redis", "Google Calendar API", "MongoDB"],
+      "Helps people decide whether a complaint against a bank is worth filing, using nearly 500,000 public US complaints.",
+    impact: ["Top 100 in a Google Cloud hackathon", "A four-step agent pipeline on top of BigQuery"],
+    tech: ["Google ADK", "Gemini", "BigQuery"],
+    links: [{ label: "GitHub", href: "https://github.com/suvvvv/recourse" }],
   },
-  {
-    id: "search",
-    title: "Elasticsearch Search System",
-    description:
-      "Designed and tuned Elasticsearch pipelines for fast and relevant content discovery.",
-    impact: [
-      "Improved search latency by 35%",
-      "Boosted student engagement by 20%",
-      "Supported millions of indexed records",
-    ],
-    tech: ["Elasticsearch", "Java", "MongoDB", "Redis"],
-  },
-] as const;
-
-export const metrics = [
-  { label: "Learners impacted", value: "50k+", detail: "At scale in production" },
-  { label: "API performance", value: "40%+", detail: "Measured improvement" },
-  { label: "Faster document delivery", value: "60%", detail: "End-to-end latency" },
-  { label: "Manual scheduling reduced", value: "80%", detail: "Operational efficiency" },
-] as const;
+];
 
 export const whatIBuild = [
   {
-    title: "Scalable Backend Systems",
+    title: "Evals you can trust",
     description:
-      "Microservices, caching, and data stores tuned for throughput and reliability—built for real traffic, not demos.",
-    icon: "server" as const,
+      "Checks that catch weak tests, flaky tests and graders that accept wrong answers, before they give an agent the wrong score.",
+    icon: "gauge" as const,
   },
   {
-    title: "Automation Pipelines",
+    title: "AI agents for real work",
     description:
-      "Event-driven workflows that remove toil: scheduling, integrations, and operational guardrails recruiters can trace to outcomes.",
+      "Agents that take over slow, repeated engineering work, with an eval suite behind every change and a person approving risky actions.",
     icon: "workflow" as const,
   },
   {
-    title: "Search & Performance Optimization",
+    title: "Backend systems",
     description:
-      "Elasticsearch-backed discovery, query tuning, and latency work—measurable wins on latency and engagement.",
-    icon: "gauge" as const,
+      "Production services in Java and Python, with the caching, queues, retries and monitoring that keep them running.",
+    icon: "server" as const,
   },
 ] as const;

@@ -21,7 +21,7 @@ export function WhatIBuild() {
         <SectionHeader
           eyebrow="Focus areas"
           title="What I Build"
-          description="Core problem spaces I own end-to-end—from design tradeoffs to production metrics."
+          description="The three kinds of work I do most."
         />
         <div className="grid gap-6 md:grid-cols-3 md:gap-5">
           {whatIBuild.map((item, i) => {

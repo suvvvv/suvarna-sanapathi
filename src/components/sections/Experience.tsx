@@ -14,8 +14,8 @@ export function Experience() {
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           eyebrow="Experience"
-          title="Where I have shipped"
-          description="High-signal responsibilities and outcomes—aligned with what engineering hiring loops care about."
+          title="Where I have worked"
+          description="Four years at Vedantu, from intern to Software Engineer 2."
         />
         <div className="space-y-8">
           {experience.map((job, j) => (

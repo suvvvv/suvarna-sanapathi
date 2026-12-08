@@ -20,8 +20,8 @@ export function Contact() {
         >
           <SectionHeader
             eyebrow="Contact"
-            title="Let us connect"
-            description="Reach out for roles, referrals, or a technical conversation. Response time is typically within a few business days."
+            title="Get in touch"
+            description="For roles, questions about taskvet, or a benchmark you want checked."
           />
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
             <div className="relative overflow-hidden rounded-2xl border border-zinc-800/85 bg-zinc-950/45 p-6 shadow-card backdrop-blur-md sm:p-8">

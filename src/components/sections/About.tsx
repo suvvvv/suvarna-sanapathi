@@ -20,7 +20,7 @@ export function About() {
           <SectionHeader
             eyebrow="Profile"
             title="About"
-            description="A concise summary for recruiters and hiring managers—focused on systems, scale, and outcomes."
+            description="What I work on, and why."
           />
           <div className="grid gap-8 lg:grid-cols-[1fr_minmax(0,300px)] lg:items-start">
             <div className="group relative rounded-2xl border border-zinc-800/80 bg-zinc-950/40 p-6 shadow-card backdrop-blur-md sm:p-8 md:p-9">
@@ -31,20 +31,20 @@ export function About() {
             </div>
             <aside className="rounded-2xl border border-dashed border-zinc-700/70 bg-zinc-950/30 p-6 transition hover:border-zinc-600/80 hover:bg-zinc-950/45 md:p-7">
               <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-500">
-                Recruiter note
+                In short
               </p>
               <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-zinc-400">
                 <li className="flex gap-2">
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-emerald-400/90" aria-hidden />
-                  Strong backend + platform fundamentals
+                  Author of taskvet
                 </li>
                 <li className="flex gap-2">
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-emerald-400/90" aria-hidden />
-                  Production microservices & data systems
+                  Four years building production systems
                 </li>
                 <li className="flex gap-2">
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-emerald-400/90" aria-hidden />
-                  Measurable latency & efficiency improvements
+                  B.Tech in Computer Science, CGPA 9.2
                 </li>
               </ul>
             </aside>

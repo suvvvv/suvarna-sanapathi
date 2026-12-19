@@ -11,7 +11,7 @@ export function Footer() {
         <div>
           <p className="text-sm font-medium text-zinc-300">{site.name}</p>
           <p className="mt-1 text-sm text-zinc-500">
-            © {year} · Built with Next.js — optimized for Vercel.
+            © {year}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">

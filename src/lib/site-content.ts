@@ -60,14 +60,14 @@ export const navLinks = [
 export const heroSignals = [
   { label: "Bugs planted", value: "1,165" },
   { label: "Tasks studied", value: "34" },
-  { label: "Merged PRs", value: "43" },
+  { label: "Merged PRs", value: "60" },
   { label: "Current", value: "Vedantu" },
 ] as const;
 
 export const skills = {
   "Evals and testing": ["Agent evals", "Hidden test suites", "Mutation testing", "Fuzz testing", "MCP servers"],
-  Languages: ["Python", "Java", "Go", "Rust", "TypeScript", "SQL"],
-  Frameworks: ["FastAPI", "Spring Boot", "React", "Next.js"],
+  Languages: ["Python", "Java", "Go", "Rust", "TypeScript", "Clojure", "SQL"],
+  Frameworks: ["FastAPI", "Spring Boot", "React", "React Native", "Next.js"],
   Data: ["PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "BigQuery"],
   Infrastructure: ["Docker", "Kubernetes", "Kafka", "Linux", "CI/CD", "AWS", "GCP"],
 } as const;
@@ -79,9 +79,9 @@ export const experience = [
     duration: "May 2025 – Present",
     location: "Bengaluru, India",
     bullets: [
-      "Proposed and built an AI agent system for incident triage that cut on-call triage from 45 to 7 minutes. Every change passes an eval suite, and production actions need an engineer's approval.",
-      "Proposed and built a Python/FastAPI developer-automation platform that saves about 40 engineer-hours a week across 40+ microservices.",
-      "Built a React Native/TypeScript app for teachers, as its only developer.",
+      "Proposed and built Cortex, an AI agent for incident triage used by on-call engineers, cutting triage from 45 to 7 minutes. Every change must pass an eval suite of past incidents before it ships, and any production action waits for an engineer's approval.",
+      "Proposed and built Anton, a Python/FastAPI developer-automation platform that saves about 40 engineer-hours a week across 40+ microservices: a Redis-backed event queue, duplicate-event handling, retries with backoff, and custom MCP servers.",
+      "Built VTeacher, a React Native/TypeScript app for teachers, as its only developer.",
     ],
   },
   {
@@ -100,8 +100,8 @@ export const experience = [
     duration: "Aug 2023 – Mar 2024",
     location: "Bengaluru, India",
     bullets: [
-      "Built a Google Calendar integration with Java, Spring Boot and Kafka that cut manual scheduling by 80%.",
-      "Cut Elasticsearch search latency by 35%, and built a Kubernetes PDF-to-image service that made delivery 60% faster.",
+      "Built a Google Calendar integration with Java, Spring Boot and Kafka that cut manual scheduling by 80%, with a job that finds and repairs mismatches.",
+      "Cut Elasticsearch search latency by 35% and built a Kubernetes PDF-to-image service that made delivery 60% faster.",
     ],
   },
 ] as const;
@@ -123,13 +123,14 @@ export const projects: readonly Project[] = [
     title: "taskvet",
     kind: "Open source",
     description:
-      "Finds coding-agent tasks where a wrong solution still gets full marks. It plants small bugs in the correct solution, or leaves out a part of it, and checks whether the tests notice.",
+      "Finds coding-agent tasks where a wrong solution still gets full marks. It plants small bugs in the reference solution, or leaves out parts of it, and checks whether the tests notice. For each gap it proves, it writes the missing test. It also finds flaky and leaked tests, and uses no AI model.",
     impact: [
-      "In 34 Aider polyglot tasks, the tests missed 78 of 1,165 planted bugs",
-      "In at least 7 of those tasks, a wrong solution passes every test",
-      "Runs Harbor and Terminal-Bench tasks in Docker, and uses no AI model",
+      "Findings in 13 public benchmarks, several fixed by their maintainers",
+      "swe-task-bench fixed 4 wrong \"solved\" scores, and now runs taskvet in CI on every pull request that changes a task",
+      "In 34 Aider polyglot tasks, the tests missed 78 of 1,165 planted bugs, and in at least 7 a wrong solution passes every test",
+      "\"taskvet's report on our Echo suite found problems we hadn't seen, including a task that a correct fix couldn't pass, and we filed 10 issues from it.\" — Meeru, prospect",
     ],
-    tech: ["Python", "Docker", "Mutation testing"],
+    tech: ["Python", "Docker", "GitHub Actions", "Mutation testing"],
     links: [
       { label: "GitHub", href: "https://github.com/suvvvv/taskvet" },
       { label: "Study", href: "https://github.com/suvvvv/taskvet/blob/main/studies/polyglot-python.md" },
@@ -170,27 +171,27 @@ export const projects: readonly Project[] = [
   },
   {
     id: "triage",
-    title: "Incident-triage agents",
+    title: "Cortex and Anton",
     kind: "At Vedantu",
     description:
-      "An AI agent system that helps on-call engineers triage production incidents.",
+      "Cortex is an AI agent that helps on-call engineers triage production incidents. Anton is a Python/FastAPI developer-automation platform with custom MCP servers.",
     impact: [
-      "Cut on-call triage from 45 to 7 minutes",
-      "Every change has to pass an eval suite",
-      "Production actions need an engineer's approval",
+      "Cortex cut on-call triage from 45 to 7 minutes",
+      "Every Cortex change must pass an eval suite of past incidents, and any production action waits for an engineer's approval",
+      "Anton saves about 40 engineer-hours a week across 40+ microservices, on a Redis-backed event queue",
     ],
-    tech: ["AI agents", "Evals"],
+    tech: ["AI agents", "Evals", "Python", "FastAPI", "Redis", "MCP"],
     links: [],
   },
   {
     id: "open-source",
     title: "Open-source fixes",
     kind: "Open source",
-    description: "43 merged pull requests in projects maintained by other people.",
+    description: "60 merged pull requests in projects maintained by other people.",
     impact: [
-      "OneUptime (23), Hibernate ORM (7), react-admin (3)",
-      "A fix for a LinkedIn sign-in crash in Supabase Auth",
-      "Also merged in NATS server and the Java SDK for the A2A agent protocol",
+      "OneUptime (23), Hibernate ORM (11), react-admin (4), React Spectrum (2)",
+      "Agent frameworks: LangGraph4j (3), Embabel (2) and the Java SDK for the A2A agent protocol (2)",
+      "A fix for a LinkedIn sign-in crash in Supabase Auth, and a fix in NATS server",
     ],
     tech: ["Java", "TypeScript", "Go", "Clojure"],
     links: [

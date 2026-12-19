@@ -44,7 +44,7 @@ export function About() {
                 </li>
                 <li className="flex gap-2">
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-emerald-400/90" aria-hidden />
-                  B.Tech in Computer Science, CGPA 9.2
+                  B.Tech in Computer Science, RGUKT Nuzvid (2019–2023), CGPA 9.2
                 </li>
               </ul>
             </aside>

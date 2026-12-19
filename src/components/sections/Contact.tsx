@@ -94,8 +94,8 @@ export function Contact() {
                 </div>
               </div>
               <p className="mt-10 text-xs leading-relaxed text-zinc-500">
-                Prefer email for initial outreach—include role, stack, and seniority so we can make the
-                conversation efficient.
+                Email is the easiest way to reach me. A line or two about the role or project helps me
+                reply with something useful.
               </p>
             </div>
           </div>

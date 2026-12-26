@@ -1,49 +1,44 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
-import { MotionProvider } from "@/components/providers/MotionProvider";
-import { getSiteUrl, site } from "@/lib/site-content";
+import { getSiteUrl, profile } from "@/lib/content";
+
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const display = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const siteUrl = getSiteUrl();
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
 export const viewport: Viewport = {
-  themeColor: "#09090b",
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0f14" },
+  ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: site.title,
-    template: `%s | ${site.name}`,
-  },
-  description: site.heroIntro,
-  keywords: ["Suvarna Sanapathi", "taskvet", "AI evals", "AI agents", "Software Engineer", "Python", "Java", "Bengaluru"],
-  authors: [{ name: site.name }],
+  title: profile.title,
+  description: profile.description,
+  keywords: ["Suvarna Sanapathi", "taskvet", "AI evaluations", "RL environments", "AI agents", "Software Engineer", "Java", "Bengaluru"],
+  authors: [{ name: profile.name }],
   openGraph: {
-    title: site.title,
-    description: site.heroIntro,
+    title: profile.title,
+    description: profile.description,
     type: "website",
     locale: "en_IN",
     url: siteUrl,
   },
   twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: site.heroIntro,
+    card: "summary",
+    title: profile.title,
+    description: profile.description,
   },
   robots: { index: true, follow: true },
 };
@@ -51,32 +46,19 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: site.name,
-  jobTitle: site.role,
+  name: profile.name,
+  jobTitle: "Software Engineer",
   url: siteUrl,
-  sameAs: [site.linkedInUrl, site.githubUrl],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Bengaluru",
-    addressCountry: "IN",
-  },
+  sameAs: [profile.linkedin, profile.github],
+  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${inter.variable} ${jetbrains.variable} min-h-screen font-sans text-[15px] antialiased sm:text-base`}
-      >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <MotionProvider>{children}</MotionProvider>
+    <html lang="en">
+      <body className={`${sans.variable} ${display.variable}`}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {children}
       </body>
     </html>
   );

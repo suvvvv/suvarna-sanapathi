@@ -53,10 +53,10 @@ export const stack: readonly StackColumn[] = [
   },
   {
     title: "Java & Kotlin",
-    sub: "25 merged PRs",
+    sub: "26 merged PRs",
     blocks: [
       { title: "Hibernate ORM", line: "11 merged", tag: "Java", href: "#oss-hibernate-orm" },
-      { title: "Embabel", line: "3 merged", tag: "Kotlin", href: "#oss-embabel-agent" },
+      { title: "Embabel", line: "4 merged", tag: "Kotlin", href: "#oss-embabel-agent" },
       { title: "LangGraph4j", line: "3 merged", tag: "Java", href: "#oss-langgraph4j" },
       { title: "A2A, JBang, SmallRye, Weaviate", line: "8 merged", tag: "Java", href: "#oss-a2a-java" },
     ],
@@ -77,7 +77,7 @@ export const stack: readonly StackColumn[] = [
     dashed: true,
     blocks: [
       { title: "prospect", line: "parts of a fix the tests miss", tag: "#102", href: gh("ARMeeru/prospect/pull/102") },
-      { title: "Embabel", line: "Gemini thinking", tag: "#2356", href: gh("embabel/embabel-agent/pull/2356") },
+      { title: "Embabel", line: "a plan check before it runs", tag: "#2357", href: gh("embabel/embabel-agent/pull/2357") },
       { title: "x402", line: "FastAPI middleware", tag: "#4866", href: gh("x402-foundation/x402/pull/4866") },
       { title: "Bifrost", line: "OpenAI streaming", tag: "#11431", href: gh("maximhq/bifrost/pull/11431") },
     ],
@@ -208,13 +208,13 @@ export const quotes = [
 
 export type Contribution = { id: string; name: string; repo: string; count: number; lang: string; note?: string };
 
-/** Merged pull requests in repositories owned by other people (GitHub search, 26 Dec 2026). */
+/** Merged pull requests in repositories owned by other people (GitHub search, 27 Dec 2026). */
 export const merged: readonly Contribution[] = [
   { id: "oneuptime", name: "OneUptime", repo: "OneUptime/oneuptime", count: 23, lang: "TypeScript", note: "with about 3,800 lines of unit tests" },
   { id: "hibernate-orm", name: "Hibernate ORM", repo: "hibernate/hibernate-orm", count: 11, lang: "Java" },
   { id: "react-admin", name: "react-admin", repo: "marmelab/react-admin", count: 4, lang: "TypeScript" },
+  { id: "embabel-agent", name: "Embabel", repo: "embabel/embabel-agent", count: 4, lang: "Kotlin" },
   { id: "langgraph4j", name: "LangGraph4j", repo: "langgraph4j/langgraph4j", count: 3, lang: "Java" },
-  { id: "embabel-agent", name: "Embabel", repo: "embabel/embabel-agent", count: 3, lang: "Kotlin" },
   { id: "react-spectrum", name: "React Spectrum", repo: "adobe/react-spectrum", count: 2, lang: "TypeScript" },
   { id: "a2a-java", name: "A2A Java SDK", repo: "a2aproject/a2a-java", count: 2, lang: "Java" },
   { id: "jbang", name: "JBang", repo: "jbangdev/jbang", count: 2, lang: "Java" },
@@ -235,7 +235,7 @@ export const allMergedHref = "https://github.com/search?q=author%3Asuvvvv+is%3Ap
 
 export const inReview: readonly { name: string; href: string; what: string }[] = [
   { name: "prospect #102", href: gh("ARMeeru/prospect/pull/102"), what: "Flag the parts of a task’s reference fix that its graded tests don’t notice" },
-  { name: "Embabel #2356", href: gh("embabel/embabel-agent/pull/2356"), what: "Keep Gemini thought parts out of the answer" },
+  { name: "Embabel #2357", href: gh("embabel/embabel-agent/pull/2357"), what: "Let a PlanChecker veto a plan before it runs" },
   { name: "x402 #4866", href: gh("x402-foundation/x402/pull/4866"), what: "Handle ASGI scopes without raw_path in the FastAPI middleware" },
   { name: "Bifrost #11431", href: gh("maximhq/bifrost/pull/11431"), what: "End the OpenAI stream on a chunk that doesn’t decode" },
   { name: "ClickHouse Java #3747", href: gh("ClickHouse/clickhouse-java/pull/3747"), what: "Follow the JDBC Wrapper contract in array result sets" },

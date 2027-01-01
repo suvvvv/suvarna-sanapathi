@@ -316,7 +316,7 @@ export default function Home() {
                   </h3>
                   <div className="when">Open source · Dec 2026 – present</div>
                   <div className="fig">
-                    16 releases
+                    17 releases
                     <small>on PyPI, with a CLI and a GitHub Action</small>
                   </div>
                 </div>

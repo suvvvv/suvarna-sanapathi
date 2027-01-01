@@ -44,7 +44,7 @@ export const stack: readonly StackColumn[] = [
     title: "Benchmarks",
     sub: "findings in 13",
     blocks: [
-      { title: "Terminal-Bench", line: "18 of 79 full marks behave wrongly", tag: "Reported", href: "#f-terminal-bench" },
+      { title: "Terminal-Bench", line: "18 of 79 full marks behave wrongly", tag: "Fixed", href: "#f-terminal-bench" },
       { title: "FrontierSWE v2", line: "99/99 for a wrong simulator", tag: "Reported", href: "#f-frontier-swe" },
       { title: "Aider polyglot", line: "7 of 34 tasks pass a wrong answer", tag: "Study", href: "#f-aider" },
       { title: "Repo2RLEnv", line: "15 of 100 tasks fail their own fix", tag: "Reported", href: "#f-repo2rlenv" },
@@ -63,12 +63,12 @@ export const stack: readonly StackColumn[] = [
   },
   {
     title: "TypeScript & Go",
-    sub: "32 merged PRs",
+    sub: "34 merged PRs",
     blocks: [
       { title: "OneUptime", line: "23 merged", tag: "TypeScript", href: "#oss-oneuptime" },
       { title: "react-admin", line: "4 merged", tag: "TypeScript", href: "#oss-react-admin" },
-      { title: "React Spectrum", line: "2 merged", tag: "TypeScript", href: "#oss-react-spectrum" },
-      { title: "NATS, Supabase Auth, prospect", line: "3 merged", tag: "Go", href: "#oss-nats-server" },
+      { title: "React Spectrum, LogicMonitor MCP", line: "3 merged", tag: "TypeScript", href: "#oss-react-spectrum" },
+      { title: "NATS, Supabase Auth, prospect", line: "4 merged", tag: "Go", href: "#oss-nats-server" },
     ],
   },
   {
@@ -76,10 +76,10 @@ export const stack: readonly StackColumn[] = [
     sub: "open PRs",
     dashed: true,
     blocks: [
-      { title: "prospect", line: "parts of a fix the tests miss", tag: "#102", href: gh("ARMeeru/prospect/pull/102") },
       { title: "Embabel", line: "a plan check before it runs", tag: "#2357", href: gh("embabel/embabel-agent/pull/2357") },
       { title: "x402", line: "FastAPI middleware", tag: "#4866", href: gh("x402-foundation/x402/pull/4866") },
       { title: "Bifrost", line: "OpenAI streaming", tag: "#11431", href: gh("maximhq/bifrost/pull/11431") },
+      { title: "ClickHouse Java", line: "JDBC Wrapper contract", tag: "#3747", href: gh("ClickHouse/clickhouse-java/pull/3747") },
     ],
   },
 ];
@@ -118,23 +118,24 @@ export const findings: readonly Finding[] = [
     links: [{ label: "Report", href: gh("harbor-framework/harbor-datasets/pull/352#issuecomment-7587269863") }],
   },
   {
+    id: "terminal-bench",
+    bench: "Terminal-Bench",
+    status: "Fixed",
+    title: "18 of 79 full-mark leaderboard attempts behave differently from the program they had to copy",
+    note: "Checked against real leaderboard attempts. Terminal-Bench fixed the task’s verifier and credits the report: 44 of the 79 attempts pass the fixed one. In another task, the reference solution itself can lose events that arrive late; that issue is still open.",
+    links: [
+      { label: "Report", href: gh("harbor-framework/terminal-bench/pull/1612#issuecomment-7484656026") },
+      { label: "Fix #3099", href: gh("harbor-framework/terminal-bench/pull/3099") },
+      { label: "Issue #2954", href: gh("harbor-framework/terminal-bench/issues/2954") },
+    ],
+  },
+  {
     id: "aider",
     bench: "Aider polyglot",
     status: "Study",
     title: "In at least 7 of 34 Python tasks, a wrong solution passes every test",
     note: "The tests missed 78 of 1,165 planted bugs. In one task, a solution that ranks three of a kind level with a straight still gets full marks.",
     links: [{ label: "Study", href: gh("suvvvv/taskvet/blob/main/studies/polyglot-python.md") }],
-  },
-  {
-    id: "terminal-bench",
-    bench: "Terminal-Bench",
-    status: "Reported",
-    title: "18 of 79 full-mark leaderboard attempts behave differently from the program they had to copy",
-    note: "Checked against real leaderboard attempts. In another task, the reference solution itself can lose events that arrive late.",
-    links: [
-      { label: "Report", href: gh("harbor-framework/terminal-bench/pull/1612#issuecomment-7484656026") },
-      { label: "Issue #2954", href: gh("harbor-framework/terminal-bench/issues/2954") },
-    ],
   },
   {
     id: "frontier-swe",
@@ -208,7 +209,7 @@ export const quotes = [
 
 export type Contribution = { id: string; name: string; repo: string; count: number; lang: string; note?: string };
 
-/** Merged pull requests in repositories owned by other people (GitHub search, 27 Dec 2026). */
+/** Merged pull requests in repositories owned by other people (GitHub search, 1 Jan 2027). */
 export const merged: readonly Contribution[] = [
   { id: "oneuptime", name: "OneUptime", repo: "OneUptime/oneuptime", count: 23, lang: "TypeScript", note: "with about 3,800 lines of unit tests" },
   { id: "hibernate-orm", name: "Hibernate ORM", repo: "hibernate/hibernate-orm", count: 11, lang: "Java" },
@@ -221,9 +222,10 @@ export const merged: readonly Contribution[] = [
   { id: "smallrye", name: "SmallRye Reactive Messaging", repo: "smallrye/smallrye-reactive-messaging", count: 2, lang: "Java" },
   { id: "weaviate", name: "Weaviate Java client", repo: "weaviate/java-client", count: 2, lang: "Java" },
   { id: "malli", name: "malli", repo: "metosin/malli", count: 2, lang: "Clojure" },
+  { id: "prospect", name: "prospect", repo: "ARMeeru/prospect", count: 2, lang: "Go" },
   { id: "supabase-auth", name: "Supabase Auth", repo: "supabase/auth", count: 1, lang: "Go", note: "a LinkedIn sign-in crash" },
   { id: "nats-server", name: "NATS Server", repo: "nats-io/nats-server", count: 1, lang: "Go" },
-  { id: "prospect", name: "prospect", repo: "ARMeeru/prospect", count: 1, lang: "Go" },
+  { id: "logicmonitor-mcp", name: "LogicMonitor MCP server", repo: "logicmonitor/logicmonitor-api-mcp", count: 1, lang: "TypeScript" },
   { id: "reitit", name: "reitit", repo: "metosin/reitit", count: 1, lang: "Clojure" },
   { id: "repo2rlenv", name: "Hugging Face Repo2RLEnv", repo: "huggingface/Repo2RLEnv", count: 1, lang: "Python" },
   { id: "swe-task-bench", name: "swe-task-bench", repo: "Rashed-AlAmin/swe-task-bench", count: 1, lang: "Python" },
@@ -234,8 +236,8 @@ export const mergedHref = (repo: string) => mergedBy(repo);
 export const allMergedHref = "https://github.com/search?q=author%3Asuvvvv+is%3Apr+is%3Amerged+-user%3Asuvvvv&type=pullrequests";
 
 export const inReview: readonly { name: string; href: string; what: string }[] = [
-  { name: "prospect #102", href: gh("ARMeeru/prospect/pull/102"), what: "Flag the parts of a task’s reference fix that its graded tests don’t notice" },
   { name: "Embabel #2357", href: gh("embabel/embabel-agent/pull/2357"), what: "Let a PlanChecker veto a plan before it runs" },
+  { name: "Embabel #2423", href: gh("embabel/embabel-agent/pull/2423"), what: "Keep Gemini’s thought parts out of streamed answers" },
   { name: "x402 #4866", href: gh("x402-foundation/x402/pull/4866"), what: "Handle ASGI scopes without raw_path in the FastAPI middleware" },
   { name: "Bifrost #11431", href: gh("maximhq/bifrost/pull/11431"), what: "End the OpenAI stream on a chunk that doesn’t decode" },
   { name: "ClickHouse Java #3747", href: gh("ClickHouse/clickhouse-java/pull/3747"), what: "Follow the JDBC Wrapper contract in array result sets" },
